@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fullscreen Video</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Tambahan: mode fullscreen video */
+    video:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      transform: none;
+    }
+
+    /* Webkit (Safari) */
+    video:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      transform: none;
+    }
+
+    .fullscreen-button {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      padding: 12px 20px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid white;
+      border-radius: 4px;
+      cursor: pointer;
+      z-index: 10;
+      backdrop-filter: blur(5px);
+      transition: background 0.3s;
+    }
+
+    .fullscreen-button:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="bumper.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Tombol Fullscreen -->
+  <button class="fullscreen-button" onclick="goFullScreen()">Full Screen</button>
+
+  <script>
+    function goFullScreen() {
+      const video = document.getElementById("bgVideo");
+
+      if (video.requestFullscreen) {
+        video.requestFullscreen();
+      } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen(); // Safari
+      } else if (video.msRequestFullscreen) {
+        video.msRequestFullscreen(); // IE11
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement) {
+        console.log("Exited fullscreen");
+      }
+    });
+  </script>
+
+</body>
+</html>
